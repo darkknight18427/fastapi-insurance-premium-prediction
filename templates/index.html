@@ -1,0 +1,417 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>InsureAI | Premium Predictor</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+
+            <a href="/" class="brand">
+                <span class="brand-icon">✦</span>
+                Insure<span>AI</span>
+            </a>
+
+            <div class="nav-links">
+                <a href="#predictor">Predictor</a>
+                <a href="#how-it-works">How it works</a>
+                <a href="/docs" target="_blank">API Docs ↗</a>
+            </div>
+
+            <div class="api-status">
+                <span class="status-dot"></span>
+                API Online
+            </div>
+
+        </div>
+    </nav>
+
+
+    <main>
+
+        <section class="hero">
+
+            <div class="hero-tag">
+                <span>✦</span> MACHINE LEARNING POWERED
+            </div>
+
+            <h1>
+                Understand your insurance
+                <span>premium better.</span>
+            </h1>
+
+            <p class="hero-description">
+                Get an estimated insurance premium category
+                based on your personal profile and lifestyle.
+                Powered by Machine Learning.
+            </p>
+
+            <div class="hero-stats">
+
+                <div class="hero-stat">
+                    <strong>AI</strong>
+                    <span>Powered prediction</span>
+                </div>
+
+                <div class="stat-divider"></div>
+
+                <div class="hero-stat">
+                    <strong>6</strong>
+                    <span>ML input features</span>
+                </div>
+
+                <div class="stat-divider"></div>
+
+                <div class="hero-stat">
+                    <strong>Fast</strong>
+                    <span>Instant inference</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="workspace" id="predictor">
+
+            <div class="form-card">
+
+                <div class="section-heading">
+
+                    <div>
+                        <span class="eyebrow">PREDICTION ENGINE</span>
+                        <h2>Your information</h2>
+                        <p>Complete the details below to get your prediction.</p>
+                    </div>
+
+                    <div class="heading-icon">⌘</div>
+
+                </div>
+
+
+                <form id="prediction-form">
+
+                    <div class="form-section-title">
+                        <span class="number">01</span>
+                        Personal information
+                    </div>
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="age">Age</label>
+                            <input
+                                type="number"
+                                id="age"
+                                name="age"
+                                placeholder="e.g. 25"
+                                min="1"
+                                max="119"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="weight">Weight (kg)</label>
+                            <input
+                                type="number"
+                                id="weight"
+                                name="weight"
+                                placeholder="e.g. 65"
+                                min="0.01"
+                                step="any"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="height">Height (meters)</label>
+                            <input
+                                type="number"
+                                id="height"
+                                name="height"
+                                placeholder="e.g. 1.75"
+                                min="0.01"
+                                max="2.49"
+                                step="any"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="income_lpa">Annual income (LPA)</label>
+                            <input
+                                type="number"
+                                id="income_lpa"
+                                name="income_lpa"
+                                placeholder="e.g. 12"
+                                min="0"
+                                step="any"
+                                required
+                            >
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-section-title second-section">
+                        <span class="number">02</span>
+                        Lifestyle and occupation
+                    </div>
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="smoker">Smoking status</label>
+
+                            <select id="smoker" name="smoker" required>
+                                <option value="">Select status</option>
+                                <option value="false">Non-smoker</option>
+                                <option value="true">Smoker</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="occupation">Occupation</label>
+
+                            <select id="occupation" name="occupation" required>
+                                <option value="">Select occupation</option>
+                                <option value="retired">Retired</option>
+                                <option value="freelancer">Freelancer</option>
+                                <option value="student">Student</option>
+                                <option value="government_job">Government Job</option>
+                                <option value="business_owner">Business Owner</option>
+                                <option value="unemployed">Unemployed</option>
+                                <option value="private_job">Private Job</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="city">City</label>
+                            <input
+                                type="text"
+                                id="city"
+                                name="city"
+                                placeholder="e.g. Mumbai"
+                                required
+                            >
+                            <small>Enter your city of residence.</small>
+                        </div>
+
+                    </div>
+
+
+                    <button type="submit" id="predict-btn">
+                        <span id="button-text">Generate prediction</span>
+                        <span class="button-arrow">→</span>
+                    </button>
+
+                    <p class="form-note">
+                        Your submitted information is used to generate
+                        a prediction through the ML model.
+                    </p>
+
+                </form>
+
+            </div>
+
+
+            <div class="result-column">
+
+                <div class="result-card" id="result-card">
+
+                    <div class="result-top">
+
+                        <span class="eyebrow">YOUR RESULTS</span>
+
+                        <span class="result-icon">✦</span>
+
+                    </div>
+
+                    <div id="empty-state">
+
+                        <div class="empty-illustration">
+                            <div class="illustration-circle">
+                                <span>✧</span>
+                            </div>
+                        </div>
+
+                        <h3>Ready when you are.</h3>
+
+                        <p>
+                            Your prediction will appear here
+                            once you submit your information.
+                        </p>
+
+                    </div>
+
+
+                    <div id="prediction-result" hidden>
+
+                        <p class="result-label">PREDICTED PREMIUM CATEGORY</p>
+
+                        <h2 id="predicted-category">--</h2>
+
+                        <p class="result-description">
+                            Your model-generated premium classification.
+                        </p>
+
+                        <div class="result-divider"></div>
+
+                        <div class="metric-grid">
+
+                            <div class="metric">
+                                <span>BMI</span>
+                                <strong id="result-bmi">--</strong>
+                            </div>
+
+                            <div class="metric">
+                                <span>Age group</span>
+                                <strong id="result-age">--</strong>
+                            </div>
+
+                            <div class="metric">
+                                <span>Lifestyle risk</span>
+                                <strong id="result-risk">--</strong>
+                            </div>
+
+                            <div class="metric">
+                                <span>City tier</span>
+                                <strong id="result-city">--</strong>
+                            </div>
+
+                        </div>
+
+                        <button type="button" class="reset-button" id="reset-btn">
+                            ↻ Make another prediction
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div class="insight-card" id="how-it-works">
+
+                    <div class="insight-icon">◈</div>
+
+                    <div>
+                        <h3>How it works</h3>
+                        <p>
+                            Your information is validated and transformed
+                            into engineered features before being passed
+                            to the pretrained Machine Learning model.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="feature-section">
+
+            <div class="feature-heading">
+                <span class="eyebrow">UNDER THE HOOD</span>
+                <h2>What powers the prediction?</h2>
+                <p>
+                    Six input features are processed by the prediction pipeline.
+                </p>
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Feature</th>
+                            <th>Source</th>
+                            <th>Purpose</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td><strong>BMI</strong></td>
+                            <td>Weight + Height</td>
+                            <td>Body mass index calculation</td>
+                        </tr>
+
+                        <tr>
+                            <td><strong>Age Group</strong></td>
+                            <td>Age</td>
+                            <td>Classifies age category</td>
+                        </tr>
+
+                        <tr>
+                            <td><strong>Lifestyle Risk</strong></td>
+                            <td>Smoking + BMI</td>
+                            <td>Estimates lifestyle risk category</td>
+                        </tr>
+
+                        <tr>
+                            <td><strong>City Tier</strong></td>
+                            <td>City</td>
+                            <td>Classifies city into tiers</td>
+                        </tr>
+
+                        <tr>
+                            <td><strong>Income LPA</strong></td>
+                            <td>Annual income</td>
+                            <td>Financial profile</td>
+                        </tr>
+
+                        <tr>
+                            <td><strong>Occupation</strong></td>
+                            <td>User input</td>
+                            <td>Employment category</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+
+        <a href="/" class="brand">
+            <span class="brand-icon">✦</span>
+            Insure<span>AI</span>
+        </a>
+
+        <p>Built with Python, FastAPI and Machine Learning.</p>
+
+        <span>© 2026 InsureAI · Educational project</span>
+
+    </footer>
+
+
+    <script src="/static/script.js"></script>
+
+</body>
+</html>
